@@ -1,0 +1,22 @@
+@ResumeProject.Api_HostAddress = https://localhost:7047
+
+### Get all products before ordering
+GET {{ResumeProject.Api_HostAddress}}/products
+Accept: application/json
+
+###
+
+### Submit an order for 2 Laptops (Product ID 1)
+POST {{ResumeProject.Api_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+###
+
+### Get products again to check if Laptop stock dropped from 10 to 8
+GET {{ResumeProject.Api_HostAddress}}/products
+Accept: application/json

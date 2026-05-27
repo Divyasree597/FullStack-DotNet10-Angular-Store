@@ -1,0 +1,55 @@
+<div style="font-family: Arial, sans-serif; padding: 30px; max-width: 1200px; margin: 0 auto;">
+  <header style="border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 30px;">
+    <h2 style="color: #333; margin: 0;">📦E-Commerce Management System</h2>
+    <p style="color: #777; margin: 5px 0 0 0;">ASP.NET Core Web API Backend + Angular Interface</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;">
+
+    <!-- Products Column -->
+    <div>
+      <h2 style="color: #444;">Available Products</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
+        <!-- Added () to products signal -->
+        <div *ngFor="let item of products()" style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+          <h3 style="margin: 0 0 10px 0; color: #007bff;">{{ item.name }}</h3>
+          <p style="font-size: 1.2em; font-weight: bold; margin: 0 0 5px 0;">₹.{{ item.price.toFixed(2) }}</p>
+          <p style="color: #666; font-size: 0.9em; margin: 0 0 15px 0;">Stock Available: {{ item.stock }}</p>
+          <button (click)="addToCart(item)" style="width: 100%; background: #28a745; color: white; border: none; padding: 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shopping Cart Column -->
+    <div style="background: #f9f9f9; padding: 25px; border-radius: 8px; border: 1px solid #eee; height: fit-content;">
+      <h2 style="color: #444; margin-top: 0;">🛒 Your Cart</h2>
+
+      <!-- Added () to cart signal -->
+      <div *ngIf="cart().length === 0" style="color: #999; text-align: center; padding: 20px 0;">
+        Your shopping cart is currently empty.
+      </div>
+
+      <!-- Added () to cart signal -->
+      <ul *ngIf="cart().length > 0" style="list-style: none; padding: 0; margin: 0;">
+        <li *ngFor="let cartItem of cart()" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e2e2;">
+          <span>{{ cartItem.name }}</span>
+          <strong>₹.{{ cartItem.price.toFixed(2) }}</strong>
+        </li>
+      </ul>
+
+      <div style="margin-top: 25px; border-top: 2px solid #ddd; padding-top: 15px; display: flex; justify-content: space-between; font-size: 1.2em; font-weight: bold;">
+        <span>Total:</span>
+        <!-- Added () to cartTotal signal -->
+        <span style="color: #28a745;">₹.{{ cartTotal().toFixed(2) }}</span>
+      </div>
+
+      <!-- Added () to cart signal -->
+      <button *ngIf="cart().length > 0" (click)="clearCart()" style="width: 100%; margin-top: 20px; background: #dc3545; color: white; border: none; padding: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 1em;">
+        Clear Items
+      </button>
+    </div>
+
+  </div>
+</div>
